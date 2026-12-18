@@ -1,3 +1,77 @@
+from django.contrib.auth.mixins import LoginRequiredMixin
 from django.shortcuts import render
+from django.urls import reverse_lazy
+from django.views.generic import (CreateView, DeleteView, DetailView, ListView,
+                                  UpdateView)
 
-# Create your views here.
+from .forms import DiaryEntryForm
+from .models import DiaryEntry
+from datetime import datetime
+
+class DiaryEntryListView(LoginRequiredMixin, ListView):
+    """Контроллер просмотра списка записей в дневнике"""
+    model = DiaryEntry
+    template_name = "diary/entry_list.html"
+    paginate_by = 3
+
+    def get_queryset(self):
+        return DiaryEntry.objects.filter(owner=self.request.user)
+
+
+class DiaryEntryDetailView(LoginRequiredMixin, DetailView):
+    """Контроллер просмотра записи"""
+    model = DiaryEntry
+    template_name = "diary/entry_detail.html"
+    context_object_name = "entries"
+
+    def get_queryset(self):
+        return DiaryEntry.objects.filter(owner=self.request.user)
+
+class DiaryEntryCreateView(LoginRequiredMixin, CreateView):
+    """Контроллер создания новой записи"""
+
+    model = DiaryEntry
+    form_class = DiaryEntryForm
+    template_name = "diary/create.html"
+    success_url = reverse_lazy("diary:entry_list")
+
+    def form_valid(self, form):
+        form.instance.owner = self.request.user
+        return super().form_valid(form)
+
+
+class DiaryEntryUpdateView(LoginRequiredMixin, UpdateView):
+    """Контроллер редактирования ранее созданной записи"""
+
+    model = DiaryEntry
+    form_class = DiaryEntryForm
+    template_name = "diary/create.html"
+    success_url = reverse_lazy("diary:entry_list")
+
+    def get_queryset(self):
+        return DiaryEntry.objects.filter(owner=self.request.user)
+
+
+class DiaryEntryDeleteView(LoginRequiredMixin, DeleteView):
+    """Контроллер удаления ранее созданной записи"""
+    model = DiaryEntry
+    template_name = "diary/entry_confirm_delete.html"
+    success_url = reverse_lazy("diary:entry_list")
+
+    def get_queryset(self):
+        return DiaryEntry.objects.filter(owner=self.request.user)
+
+
+def greetings(request):
+    hour = datetime.now().hour
+
+    if 6 <= hour < 12:
+        greeting = "Доброе утро!"
+    elif 12 <= hour < 18:
+        greeting = "Добрый день!"
+    elif 18 <= hour < 23:
+        greeting = "Добрый вечер!"
+    else:
+        greeting = "Доброй ночи!"
+
+    return render(request, "diary/index.html", {"greeting": greeting})

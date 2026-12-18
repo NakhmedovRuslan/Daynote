@@ -85,3 +85,15 @@ class CustomAuthenticationForm(AuthenticationForm):
                 "placeholder": "Пароль",
             }
         )
+
+
+class CustomUserChangeForm(forms.ModelForm):
+    class Meta:
+        model = CustomUser
+        fields = ["first_name", "last_name", "birth_date", "avatar"]
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+
+        for field in self.fields.values():
+            field.widget.attrs.update({"class": "form-control"})

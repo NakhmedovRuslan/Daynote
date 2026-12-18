@@ -221,15 +221,15 @@
                 <i class="bi bi-house-door"></i><span>Главная</span>
             </a>
             {% if user.is_authenticated %}
-                <a href="{% url 'entries:list' %}"
+                <a href="{% url 'diary:entry_list' %}"
                    class="{% if request.resolver_match.url_name == 'list' or request.resolver_match.url_name == 'detail' %}active{% endif %}">
                     <i class="bi bi-journal-text"></i><span>Мои записи</span>
                 </a>
-                <a href="{% url 'entries:favorites' %}"
+                <a href="#"
                    class="{% if request.resolver_match.url_name == 'favorites' %}active{% endif %}">
                     <i class="bi bi-heart"></i><span>Избранное</span>
                 </a>
-                <a href="{% url 'entries:create' %}"
+                <a href="{% url 'diary:entry_create' %}"
                    class="{% if request.resolver_match.url_name == 'create' %}active{% endif %}">
                     <i class="bi bi-plus-circle"></i><span>Новая запись</span>
                 </a>

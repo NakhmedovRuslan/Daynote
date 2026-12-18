@@ -3,7 +3,7 @@ from django.contrib.auth.views import LogoutView
 from django.urls import path, reverse_lazy
 
 from users.apps import UsersConfig
-from users.views import CustomLoginView, RegisterView, email_verification
+from users.views import CustomLoginView, RegisterView, email_verification, ProfileView, ProfileUpdateView
 
 from . import views
 
@@ -17,6 +17,8 @@ urlpatterns = [
         name="login",
     ),
     path("logout/", LogoutView.as_view(next_page="mailing:index"), name="logout"),
+    path("profile/", ProfileView.as_view(), name="profile"),
+    path("profile/edit/", ProfileUpdateView.as_view(), name="profile_edit"),
     path("confirm_email/<str:token>/", email_verification, name="confirm_email"),
     path(
         "password-reset/",
