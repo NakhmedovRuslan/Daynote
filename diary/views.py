@@ -12,7 +12,8 @@ class DiaryEntryListView(LoginRequiredMixin, ListView):
     """Контроллер просмотра списка записей в дневнике"""
     model = DiaryEntry
     template_name = "diary/entry_list.html"
-    paginate_by = 3
+    context_object_name = "entries"
+    paginate_by = 5
 
     def get_queryset(self):
         return DiaryEntry.objects.filter(owner=self.request.user)
@@ -22,7 +23,7 @@ class DiaryEntryDetailView(LoginRequiredMixin, DetailView):
     """Контроллер просмотра записи"""
     model = DiaryEntry
     template_name = "diary/entry_detail.html"
-    context_object_name = "entries"
+    context_object_name = "entry"
 
     def get_queryset(self):
         return DiaryEntry.objects.filter(owner=self.request.user)
@@ -61,6 +62,17 @@ class DiaryEntryDeleteView(LoginRequiredMixin, DeleteView):
     def get_queryset(self):
         return DiaryEntry.objects.filter(owner=self.request.user)
 
+class FavoriteEntriesView(LoginRequiredMixin, ListView):
+    model = DiaryEntry
+    template_name = "diary/favorites.html"
+    context_object_name = "entries"
+
+    def get_queryset(self):
+        return DiaryEntry.objects.filter(
+            owner=self.request.user,
+            is_favorite=True
+        )
+
 
 def greetings(request):
     hour = datetime.now().hour
@@ -74,4 +86,11 @@ def greetings(request):
     else:
         greeting = "Доброй ночи!"
 
-    return render(request, "diary/index.html", {"greeting": greeting})
+    entries = DiaryEntry.objects.filter(owner=request.user)
+
+    return render(request, "diary/index.html", {
+        "greeting": greeting,
+        "entries": entries.order_by("-created_at")[:5],
+        "total_entries": entries.count(),
+        "favorites_count": entries.filter(is_favorite=True).count(),
+    })

@@ -12,17 +12,11 @@ class DiaryEntryForm(forms.ModelForm):
 
     def clean_photo(self):
         """Проверка изображения, не более 5мб и расширение"""
-        image = self.cleaned_data["photo"]
+        image = self.cleaned_data.get("photo")
 
-        if image and image.size > 5 * 1024 * 1024:
-            raise ValidationError(
-                "Размер изображения не должен превышать 5 МБ."
-            )
-
-        if image and image.content_type not in ["image/jpeg", "image/png"]:
-            raise ValidationError(
-                "Можно загружать только изображения в формате JPEG или PNG"
-            )
+        if image and hasattr(image, "content_type"):
+            if image.content_type not in ["image/jpeg", "image/png"]:
+                raise forms.ValidationError("Допустимы только JPG и PNG.")
 
         return image
 

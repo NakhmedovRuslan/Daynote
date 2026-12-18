@@ -52,15 +52,13 @@ class CustomUserCreationForm(UserCreationForm):
 
         self.fields["password1"].widget.attrs.update(
             {
-                "class": "form-control",
-                "placeholder": "Пароль",
+                "class": "form-control"
             }
         )
 
         self.fields["password2"].widget.attrs.update(
             {
-                "class": "form-control",
-                "placeholder": "Повторите пароль",
+                "class": "form-control"
             }
         )
         self.fields["password2"].help_text = ""

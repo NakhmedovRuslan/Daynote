@@ -1,39 +1,38 @@
 {% extends "base.html" %}
 
-{% block title %}Мой профиль | Между строк{% endblock %}
+{% block title %}Мой профиль{% endblock %}
 
 {% block content %}
     <div class="mb-4">
         <h1 class="page-title">Мой профиль</h1>
-        <p class="page-subtitle">Информация о твоём аккаунте.</p>
+        <p class="page-subtitle">Информация о профиле</p>
     </div>
 
     <section class="surface">
         <div class="d-flex flex-wrap align-items-center gap-3 mb-4">
             <span class="avatar" style="width: 76px; height: 76px; flex-basis: 76px; font-size: 28px;">
-                {% if profile.avatar %}
-                    <img src="{{ profile.avatar.url }}" alt="Аватар">
+                {% if user.avatar %}
+                    <img src="{{ user.avatar.url }}" alt="Аватар">
                 {% else %}
                     <i class="bi bi-person"></i>
                 {% endif %}
             </span>
             <div>
                 <h2 class="h4 mb-1">
-                    {% if profile.first_name or profile.last_name %}{{ profile.first_name }} {{ profile.last_name }}{% else %}{{ user.username }}{% endif %}
+                    {{ profile.first_name }} {{ profile.last_name }}
                 </h2>
-                <div class="text-muted-custom">@{{ user.username }}</div>
             </div>
         </div>
 
         <dl class="row mb-4">
             <dt class="col-sm-4 text-muted-custom">Имя</dt>
-            <dd class="col-sm-8">{{ profile.first_name|default:"Не указано" }}</dd>
+            <dd class="col-sm-8">{{ user.first_name|default:"Не указано" }}</dd>
             <dt class="col-sm-4 text-muted-custom">Фамилия</dt>
-            <dd class="col-sm-8">{{ profile.last_name|default:"Не указана" }}</dd>
+            <dd class="col-sm-8">{{ user.last_name|default:"Не указана" }}</dd>
             <dt class="col-sm-4 text-muted-custom">Электронная почта</dt>
             <dd class="col-sm-8">{{ user.email|default:"Не указана" }}</dd>
             <dt class="col-sm-4 text-muted-custom">Дата рождения</dt>
-            <dd class="col-sm-8">{{ profile.birth_date|date:"d.m.Y"|default:"Не указана" }}</dd>
+            <dd class="col-sm-8">{{ user.birth_date|date:"d.m.Y"|default:"Не указана" }}</dd>
         </dl>
 
         <div class="d-flex flex-wrap gap-2">

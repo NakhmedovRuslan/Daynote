@@ -7,7 +7,7 @@ class CustomUser(AbstractUser):
     username = None
     objects = CustomUserManager()
 
-    email = models.EmailField(unique=True, null=False, blank=False)
+    email = models.EmailField("Электронная почта", unique=True, null=False, blank=False)
     first_name = models.CharField("Имя", max_length=100, null=False, blank=False)
     last_name = models.CharField("Фамилия", max_length=100, null=False, blank=False)
     birth_date = models.DateField("Дата рождения",null=False, blank=True)
