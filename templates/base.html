@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Между строк{% endblock %}</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+    <style>
+        :root {
+            --page: #F8F3EC;
+            --sidebar: #EFE4D7;
+            --card: #FFFCF8;
+            --border: #EDE1D5;
+            --text: #49372D;
+            --muted: #806F61;
+            --accent: #98745B;
+            --accent-hover: #806047;
+            --selected: #E3D0BE;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: var(--page);
+            color: var(--text);
+            font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+        }
+
+        .sidebar {
+            position: fixed;
+            inset: 0 auto 0 0;
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+            width: 260px;
+            height: 100vh;
+            padding: 30px 20px 22px;
+            background: var(--sidebar);
+            border-right: 1px solid var(--border);
+        }
+
+        .brand {
+            display: block;
+            margin: 0 10px 38px;
+            color: var(--text);
+            font-family: Georgia, serif;
+            font-size: 25px;
+            text-decoration: none;
+        }
+
+        .sidebar-nav { display: flex; flex-direction: column; gap: 7px; }
+
+        .sidebar-nav a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 11px 13px;
+            border-radius: 12px;
+            color: var(--muted);
+            text-decoration: none;
+            transition: background .15s ease, color .15s ease;
+        }
+
+        .sidebar-nav a:hover {
+            color: var(--accent-hover);
+            background: rgba(255, 252, 248, .55);
+        }
+
+        .sidebar-nav a.active {
+            color: var(--text);
+            background: var(--selected);
+        }
+
+        .sidebar-nav i { font-size: 18px; }
+
+        .sidebar-bottom { margin-top: auto; }
+
+        .profile-toggle {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            width: 100%;
+            padding: 11px;
+            border: 0;
+            border-radius: 13px;
+            background: transparent;
+            color: var(--text);
+            text-align: left;
+        }
+
+        .profile-toggle:hover { background: rgba(255, 252, 248, .6); }
+
+        .avatar {
+            display: inline-flex;
+            flex: 0 0 38px;
+            align-items: center;
+            justify-content: center;
+            width: 38px;
+            height: 38px;
+            overflow: hidden;
+            border-radius: 50%;
+            background: #DCC8B5;
+            color: var(--text);
+            object-fit: cover;
+        }
+
+        .avatar img { width: 100%; height: 100%; object-fit: cover; }
+        .profile-name { min-width: 0; }
+        .profile-name strong, .profile-name small {
+            display: block;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+        .profile-name small { color: var(--muted); }
+
+        .main-content {
+            min-height: 100vh;
+            margin-left: 260px;
+            padding: 40px 48px;
+        }
+
+        .content-wrapper { max-width: 1200px; margin: 0 auto; }
+
+        .page-title {
+            margin-bottom: 8px;
+            font-family: Georgia, serif;
+            font-size: clamp(28px, 4vw, 36px);
+            font-weight: 500;
+        }
+
+        .page-subtitle { margin-bottom: 30px; color: var(--muted); }
+
+        .surface {
+            padding: 24px;
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            background: var(--card);
+        }
+
+        .btn-coffee {
+            border-color: var(--accent);
+            background: var(--accent);
+            color: #fff;
+        }
+        .btn-coffee:hover, .btn-coffee:focus {
+            border-color: var(--accent-hover);
+            background: var(--accent-hover);
+            color: #fff;
+        }
+
+        .btn-outline-coffee {
+            border-color: var(--accent);
+            color: var(--accent-hover);
+        }
+        .btn-outline-coffee:hover {
+            background: var(--accent);
+            color: #fff;
+        }
+
+        .form-control, .form-select {
+            border-color: var(--border);
+            border-radius: 10px;
+            background-color: #fff;
+            color: var(--text);
+        }
+        .form-control:focus, .form-select:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 .2rem rgba(152, 116, 91, .15);
+        }
+
+        .text-muted-custom { color: var(--muted) !important; }
+        .entry-card { transition: transform .15s ease, box-shadow .15s ease; }
+        .entry-card:hover { transform: translateY(-2px); }
+        .entry-card a { color: inherit; text-decoration: none; }
+
+        .dropdown-menu {
+            padding: 7px;
+            border-color: var(--border);
+            border-radius: 12px;
+            background: var(--card);
+            box-shadow: 0 8px 24px rgba(73, 55, 45, .08);
+        }
+        .dropdown-item { border-radius: 8px; color: var(--text); }
+        .dropdown-item:hover { background: var(--page); color: var(--text); }
+
+        @media (max-width: 767.98px) {
+            .sidebar {
+                position: static;
+                width: 100%;
+                height: auto;
+                padding: 14px 16px;
+                border-right: 0;
+                border-bottom: 1px solid var(--border);
+            }
+            .brand { margin: 0 0 12px; font-size: 22px; }
+            .sidebar-nav { flex-direction: row; flex-wrap: wrap; gap: 4px; }
+            .sidebar-nav a { padding: 8px 10px; font-size: 14px; }
+            .sidebar-nav a i { font-size: 16px; }
+            .sidebar-bottom { margin-top: 12px; }
+            .profile-toggle { padding: 7px; }
+            .main-content { margin-left: 0; padding: 26px 16px; }
+            .surface { padding: 18px; }
+        }
+    </style>
+
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+    <aside class="sidebar">
+        <a class="brand" href="#">Между строк</a>
+
+        <nav class="sidebar-nav" aria-label="Основная навигация">
+            <a href="#"
+               class="{% if request.resolver_match.url_name == 'home' %}active{% endif %}">
+                <i class="bi bi-house-door"></i><span>Главная</span>
+            </a>
+            {% if user.is_authenticated %}
+                <a href="{% url 'entries:list' %}"
+                   class="{% if request.resolver_match.url_name == 'list' or request.resolver_match.url_name == 'detail' %}active{% endif %}">
+                    <i class="bi bi-journal-text"></i><span>Мои записи</span>
+                </a>
+                <a href="{% url 'entries:favorites' %}"
+                   class="{% if request.resolver_match.url_name == 'favorites' %}active{% endif %}">
+                    <i class="bi bi-heart"></i><span>Избранное</span>
+                </a>
+                <a href="{% url 'entries:create' %}"
+                   class="{% if request.resolver_match.url_name == 'create' %}active{% endif %}">
+                    <i class="bi bi-plus-circle"></i><span>Новая запись</span>
+                </a>
+            {% endif %}
+        </nav>
+
+        <div class="sidebar-bottom">
+            {% if user.is_authenticated %}
+                <div class="dropup">
+                    <button class="profile-toggle dropdown-toggle" type="button"
+                            data-bs-toggle="dropdown" aria-expanded="false">
+                        <span class="avatar">
+                            {% if profile.avatar %}
+                                <img src="{{ profile.avatar.url }}" alt="Аватар">
+                            {% else %}
+                                <i class="bi bi-person"></i>
+                            {% endif %}
+                        </span>
+                        <span class="profile-name flex-grow-1">
+                            <strong>{% if profile.first_name %}{{ profile.first_name }}{% else %}{{ user.username }}{% endif %}</strong>
+                            <small>@{{ user.username }}</small>
+                        </span>
+                    </button>
+                    <ul class="dropdown-menu w-100">
+                        <li><a class="dropdown-item" href="{% url 'users:profile' %}"><i class="bi bi-person me-2"></i>Мой профиль</a></li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li>
+                            <form method="post" action="{% url 'users:logout' %}">
+                                {% csrf_token %}
+                                <button class="dropdown-item" type="submit"><i class="bi bi-box-arrow-right me-2"></i>Выйти</button>
+                            </form>
+                        </li>
+                    </ul>
+                </div>
+            {% else %}
+                <div class="dropup">
+                    <button class="profile-toggle dropdown-toggle" type="button"
+                            data-bs-toggle="dropdown" aria-expanded="false">
+                        <span class="avatar"><i class="bi bi-person"></i></span>
+                        <span class="profile-name flex-grow-1">
+                            <strong>Гость</strong>
+                            <small>Войти в аккаунт</small>
+                        </span>
+                    </button>
+                    <ul class="dropdown-menu w-100">
+                        <li><a class="dropdown-item" href="{% url 'users:login' %}">Войти</a></li>
+                        <li><a class="dropdown-item" href="{% url 'users:register' %}">Зарегистрироваться</a></li>
+                    </ul>
+                </div>
+            {% endif %}
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <div class="content-wrapper">
+            {% block page_header %}{% endblock %}
+            {% block content %}{% endblock %}
+        </div>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    {% block extra_js %}{% endblock %}
+</body>
+</html>
