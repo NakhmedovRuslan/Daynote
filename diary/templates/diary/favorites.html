@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block title %}Избранное{% endblock %}
+
+{% block content %}
+    <div class="mb-4">
+        <h1 class="page-title">Избранное</h1>
+        <p class="page-subtitle">Записи, к которым хочется вернуться</p>
+    </div>
+
+    {% for entry in entries %}
+        <article class="surface entry-card mb-3">
+            {% if entry.category %}
+            <span class="entry-meta text-muted-custom small mb-2 fw-bold">
+                {{ entry.get_category_display }}
+            </span>
+            {% endif %}
+            <div class="d-flex justify-content-between align-items-start gap-3 mb-2">
+                <a href="{% url 'entries:detail' entry.pk %}" class="fw-semibold fs-5">{{ entry.title }}</a>
+                <i class="bi bi-heart-fill" style="color: var(--accent);" aria-label="В избранном"></i>
+            </div>
+            <div class="small text-muted-custom mb-2">{{ entry.created_at|date:"d.m.Y H:i" }}</div>
+            <p class="mb-0">{{ entry.content|truncatechars:240 }}</p>
+        </article>
+    {% empty %}
+        <div class="surface text-center py-5">
+            <i class="bi bi-heart fs-1 text-muted-custom"></i>
+            <p class="mt-3 mb-0">В избранном пока ничего нет</p>
+        </div>
+    {% endfor %}
+{% endblock %}
