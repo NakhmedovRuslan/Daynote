@@ -127,9 +127,9 @@ PASSWORD_RESET_TIMEOUT = 3600
 
 AUTH_USER_MODEL = "users.CustomUser"
 
-LOGIN_REDIRECT_URL = "mailing:index"
+LOGIN_REDIRECT_URL = "diary:index"
 LOGIN_URL = "users:login"
-LOGOUT_REDIRECT_URL = "mailing:index"
+LOGOUT_REDIRECT_URL = "diary:index"
 
 MEDIA_URL = "/media/"
 MEDIA_ROOT = os.path.join(BASE_DIR, "media")
