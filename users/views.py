@@ -72,7 +72,7 @@ class UserBlockView(LoginRequiredMixin, PermissionRequiredMixin, View):
 
     def post(self, request, pk):
         user = get_object_or_404(CustomUser, pk=pk)
-        if user == request.owner or user.is_superuser:
+        if user == request.user or user.is_superuser:
             messages.error(request, "Нельзя заблокировать этого пользователя.")
             return redirect("users:user_list")
         user.is_active = not user.is_active

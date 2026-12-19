@@ -16,7 +16,10 @@ class DiaryEntryForm(forms.ModelForm):
 
         if image and hasattr(image, "content_type"):
             if image.content_type not in ["image/jpeg", "image/png"]:
-                raise forms.ValidationError("Допустимы только JPG и PNG.")
+                raise forms.ValidationError("Допустимы только JPG и PNG")
+
+        if image and image.size > 5 * 1024 * 1024:
+            raise forms.ValidationError("Размер изображения не должен превышать 5 МБ")
 
         return image
 
