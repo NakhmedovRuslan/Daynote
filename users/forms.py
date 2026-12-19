@@ -84,6 +84,22 @@ class CustomAuthenticationForm(AuthenticationForm):
             }
         )
 
+    def clean(self):
+        """Проверка подтвержденной почты при логине"""
+        cleaned_data = super().clean()
+
+        user = CustomUser.objects.filter(
+            email=cleaned_data.get("username")
+        ).first()
+
+        if user and not user.email_verified:
+            raise forms.ValidationError(
+                "Необходимо подтвердить электронную почту указанную при регистрации"
+            )
+
+        return cleaned_data
+
+
 
 class CustomUserChangeForm(forms.ModelForm):
     class Meta:

@@ -8,6 +8,7 @@ from .forms import DiaryEntryForm
 from .models import DiaryEntry
 from datetime import datetime
 
+
 class DiaryEntryListView(LoginRequiredMixin, ListView):
     """Контроллер просмотра списка записей в дневнике"""
     model = DiaryEntry
@@ -16,7 +17,12 @@ class DiaryEntryListView(LoginRequiredMixin, ListView):
     paginate_by = 5
 
     def get_queryset(self):
-        return DiaryEntry.objects.filter(owner=self.request.user)
+        queryset = DiaryEntry.objects.filter(owner=self.request.user)
+        q = self.request.GET.get("q")
+        if q:
+            queryset = queryset.filter(title__icontains=q) | queryset.filter(content__icontains=q)
+        ordering = self.request.GET.get("ordering", "-created_at")
+        return queryset.order_by(ordering)
 
 
 class DiaryEntryDetailView(LoginRequiredMixin, DetailView):
@@ -86,11 +92,22 @@ def greetings(request):
     else:
         greeting = "Доброй ночи!"
 
-    entries = DiaryEntry.objects.filter(owner=request.user)
+    if request.user.is_authenticated:
+        entries = DiaryEntry.objects.filter(owner=request.user)
+        total_entries = entries.count()
+        favorites_count = entries.filter(is_favorite=True).count()
+        last_entries = entries[:3]
 
-    return render(request, "diary/index.html", {
+    else:
+        total_entries = 0
+        favorites_count = 0
+        last_entries = DiaryEntry.objects.none()
+
+    context = {
         "greeting": greeting,
-        "entries": entries.order_by("-created_at")[:5],
-        "total_entries": entries.count(),
-        "favorites_count": entries.filter(is_favorite=True).count(),
-    })
+        "entries": last_entries,
+        "total_entries": total_entries,
+        "favorites_count": favorites_count,
+    }
+
+    return render(request, "diary/index.html", context)

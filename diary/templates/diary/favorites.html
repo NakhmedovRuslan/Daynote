@@ -16,7 +16,7 @@
             </span>
             {% endif %}
             <div class="d-flex justify-content-between align-items-start gap-3 mb-2">
-                <a href="{% url 'entries:detail' entry.pk %}" class="fw-semibold fs-5">{{ entry.title }}</a>
+                <a href="{% url 'diary:entry_detail' diaryentry.pk %}" class="fw-semibold fs-5">{{ entry.title }}</a>
                 <i class="bi bi-heart-fill" style="color: var(--accent);" aria-label="В избранном"></i>
             </div>
             <div class="small text-muted-custom mb-2">{{ entry.created_at|date:"d.m.Y H:i" }}</div>
