@@ -1,11 +1,10 @@
 import secrets
 
-from django.contrib import messages
-from django.contrib.auth.mixins import LoginRequiredMixin, PermissionRequiredMixin
+from django.contrib.auth.mixins import LoginRequiredMixin
 from django.contrib.auth.views import LoginView
 from django.shortcuts import get_object_or_404, redirect
-from django.views.generic import ListView, DetailView
-from django.views.generic.base import View
+from django.views.generic import DetailView
+
 from dotenv import load_dotenv
 
 from config import settings
@@ -57,27 +56,6 @@ class CustomLoginView(LoginView):
     redirect_authenticated_user = True
     next_page = reverse_lazy("diary:index")
 
-
-class UserListView(LoginRequiredMixin, PermissionRequiredMixin, ListView):
-    model = CustomUser
-    template_name = "users/user_list.html"
-    context_object_name = "users"
-    permission_required = "users.can_view_users"
-    raise_exception = True
-
-
-class UserBlockView(LoginRequiredMixin, PermissionRequiredMixin, View):
-    permission_required = "users.can_block_users"
-    raise_exception = True
-
-    def post(self, request, pk):
-        user = get_object_or_404(CustomUser, pk=pk)
-        if user == request.user or user.is_superuser:
-            messages.error(request, "Нельзя заблокировать этого пользователя.")
-            return redirect("users:user_list")
-        user.is_active = not user.is_active
-        user.save()
-        return redirect("users:user_list")
 
 class ProfileView(LoginRequiredMixin, DetailView):
     model = CustomUser
