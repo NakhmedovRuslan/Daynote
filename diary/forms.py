@@ -1,7 +1,6 @@
-
 from django import forms
+
 from .models import DiaryEntry
-from django.core.exceptions import ValidationError
 
 
 class DiaryEntryForm(forms.ModelForm):
@@ -31,20 +30,14 @@ class DiaryEntryForm(forms.ModelForm):
         """Стилизация"""
         super(DiaryEntryForm, self).__init__(*args, **kwargs)
 
-        self.fields["category"].widget.attrs.update({
-            "class": "form-select"
-        })
+        self.fields["category"].widget.attrs.update({"class": "form-select"})
 
-        self.fields["title"].widget.attrs.update({
-            "class": "form-control",
-            "placeholder": "Заголовок"
-        })
+        self.fields["title"].widget.attrs.update(
+            {"class": "form-control", "placeholder": "Заголовок"}
+        )
 
-        self.fields["content"].widget.attrs.update({
-            "class": "form-control",
-            "placeholder": "Содержимое"
-        })
+        self.fields["content"].widget.attrs.update(
+            {"class": "form-control", "placeholder": "Содержимое"}
+        )
 
-        self.fields["photo"].widget.attrs.update({
-            "class": "form-control"
-        })
+        self.fields["photo"].widget.attrs.update({"class": "form-control"})

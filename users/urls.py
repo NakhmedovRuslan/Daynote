@@ -3,9 +3,13 @@ from django.contrib.auth.views import LogoutView
 from django.urls import path, reverse_lazy
 
 from users.apps import UsersConfig
-from users.views import CustomLoginView, RegisterView, email_verification, ProfileView, ProfileUpdateView
-
-from . import views
+from users.views import (
+    CustomLoginView,
+    ProfileUpdateView,
+    ProfileView,
+    RegisterView,
+    email_verification,
+)
 
 app_name = UsersConfig.name
 
@@ -30,7 +34,6 @@ urlpatterns = [
         ),
         name="password_reset",
     ),
-
     # Сообщение об отправке письма
     path(
         "password-reset/done/",
@@ -39,7 +42,6 @@ urlpatterns = [
         ),
         name="password_reset_done",
     ),
-
     # Установка нового пароля
     path(
         "reset/<uidb64>/<token>/",
@@ -49,7 +51,6 @@ urlpatterns = [
         ),
         name="password_reset_confirm",
     ),
-
     # Успешная смена пароля
     path(
         "reset/done/",
@@ -58,7 +59,6 @@ urlpatterns = [
         ),
         name="password_reset_complete",
     ),
-
     # Смена пароля из профиля
     path(
         "password_change/",
@@ -68,7 +68,6 @@ urlpatterns = [
         ),
         name="password_change",
     ),
-
     # Успешная смена пароля из профиля
     path(
         "password_change/done/",

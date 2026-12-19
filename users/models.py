@@ -1,5 +1,6 @@
 from django.contrib.auth.models import AbstractUser
 from django.db import models
+
 from .managers import CustomUserManager
 
 
@@ -10,7 +11,7 @@ class CustomUser(AbstractUser):
     email = models.EmailField("Электронная почта", unique=True, null=False, blank=False)
     first_name = models.CharField("Имя", max_length=100, null=False, blank=False)
     last_name = models.CharField("Фамилия", max_length=100, null=False, blank=False)
-    birth_date = models.DateField("Дата рождения",null=False, blank=False)
+    birth_date = models.DateField("Дата рождения", null=False, blank=False)
     avatar = models.ImageField("Аватар", upload_to="avatars/", null=True, blank=True)
     email_verified = models.BooleanField("Подтвержденный email", default=False)
     date_register = models.DateTimeField("Дата регистрации", auto_now_add=True)

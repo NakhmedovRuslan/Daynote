@@ -50,17 +50,9 @@ class CustomUserCreationForm(UserCreationForm):
 
         self.fields["avatar"].widget.attrs.update({"class": "form-control"})
 
-        self.fields["password1"].widget.attrs.update(
-            {
-                "class": "form-control"
-            }
-        )
+        self.fields["password1"].widget.attrs.update({"class": "form-control"})
 
-        self.fields["password2"].widget.attrs.update(
-            {
-                "class": "form-control"
-            }
-        )
+        self.fields["password2"].widget.attrs.update({"class": "form-control"})
         self.fields["password2"].help_text = ""
 
 
@@ -88,9 +80,7 @@ class CustomAuthenticationForm(AuthenticationForm):
         """Проверка подтвержденной почты при логине"""
         cleaned_data = super().clean()
 
-        user = CustomUser.objects.filter(
-            email=cleaned_data.get("username")
-        ).first()
+        user = CustomUser.objects.filter(email=cleaned_data.get("username")).first()
 
         if user and not user.email_verified:
             raise forms.ValidationError(
@@ -98,7 +88,6 @@ class CustomAuthenticationForm(AuthenticationForm):
             )
 
         return cleaned_data
-
 
 
 class CustomUserChangeForm(forms.ModelForm):

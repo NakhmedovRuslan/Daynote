@@ -16,11 +16,14 @@ class DiaryEntry(models.Model):
         max_length=20,
         choices=Category.choices,
         default=Category.PERSONAL,
-        verbose_name="Категория")
+        verbose_name="Категория",
+    )
 
     title = models.CharField(max_length=150, verbose_name="Заголовок")
     content = models.TextField(verbose_name="Содержимое")
-    photo = models.ImageField(upload_to="diary_photo/", verbose_name="Фото", blank=True, null=True)
+    photo = models.ImageField(
+        upload_to="diary_photo/", verbose_name="Фото", blank=True, null=True
+    )
     created_at = models.DateTimeField(auto_now_add=True, verbose_name="Дата создания")
     updated_at = models.DateTimeField(auto_now=True, verbose_name="Дата обновления")
     is_favorite = models.BooleanField("Избранное", default=False)
@@ -30,7 +33,6 @@ class DiaryEntry(models.Model):
         related_name="diary_entries",
         verbose_name="Автор",
     )
-
 
     class Meta:
         verbose_name = "Запись в дневнике"

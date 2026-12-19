@@ -2,22 +2,23 @@ import secrets
 
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.contrib.auth.views import LoginView
+from django.core.mail import send_mail
 from django.shortcuts import get_object_or_404, redirect
+from django.urls import reverse, reverse_lazy
 from django.views.generic import DetailView
-
+from django.views.generic.edit import CreateView, UpdateView
 from dotenv import load_dotenv
 
 from config import settings
 
+from .forms import (
+    CustomAuthenticationForm,
+    CustomUserChangeForm,
+    CustomUserCreationForm,
+)
 from .models import CustomUser
 
 load_dotenv(override=True)
-
-from django.core.mail import send_mail
-from django.urls import reverse, reverse_lazy
-from django.views.generic.edit import CreateView, UpdateView
-
-from .forms import CustomAuthenticationForm, CustomUserCreationForm, CustomUserChangeForm
 
 
 class RegisterView(CreateView):
@@ -35,8 +36,8 @@ class RegisterView(CreateView):
         url = f"http://{host}/confirm_email/{token}/"
         send_mail(
             subject="[МЕЖДУ СТРОК] Подтвердите ваш аккаунт!",
-            message=f"""Спасибо за регистрацию в "Между строк" - Вашем личном дневнике. Для продолжения работы в сервисе 
-            подтвердите свой аккаунт перейдя по ссылке {url}""",
+            message=f"""Спасибо за регистрацию в "Между строк" - Вашем личном дневнике. 
+            Для продолжения работы в сервисе подтвердите свой аккаунт перейдя по ссылке {url}""",
             from_email=settings.DEFAULT_FROM_EMAIL,
             recipient_list=[user.email],
         )

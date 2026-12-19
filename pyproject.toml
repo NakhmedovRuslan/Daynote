@@ -29,3 +29,6 @@ lint = [
 dev = [
     "requests (>=2.34.2,<3.0.0)"
 ]
+
+[tool.isort]
+profile = "black"

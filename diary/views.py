@@ -1,16 +1,23 @@
+from datetime import datetime
+
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.shortcuts import render
 from django.urls import reverse_lazy
-from django.views.generic import (CreateView, DeleteView, DetailView, ListView,
-                                  UpdateView)
+from django.views.generic import (
+    CreateView,
+    DeleteView,
+    DetailView,
+    ListView,
+    UpdateView,
+)
 
 from .forms import DiaryEntryForm
 from .models import DiaryEntry
-from datetime import datetime
 
 
 class DiaryEntryListView(LoginRequiredMixin, ListView):
     """Контроллер просмотра списка записей в дневнике"""
+
     model = DiaryEntry
     template_name = "diary/entry_list.html"
     context_object_name = "entries"
@@ -20,19 +27,23 @@ class DiaryEntryListView(LoginRequiredMixin, ListView):
         queryset = DiaryEntry.objects.filter(owner=self.request.user)
         q = self.request.GET.get("q")
         if q:
-            queryset = queryset.filter(title__icontains=q) | queryset.filter(content__icontains=q)
+            queryset = queryset.filter(title__icontains=q) | queryset.filter(
+                content__icontains=q
+            )
         ordering = self.request.GET.get("ordering") or "-created_at"
         return queryset.order_by(ordering)
 
 
 class DiaryEntryDetailView(LoginRequiredMixin, DetailView):
     """Контроллер просмотра записи"""
+
     model = DiaryEntry
     template_name = "diary/entry_detail.html"
     context_object_name = "entry"
 
     def get_queryset(self):
         return DiaryEntry.objects.filter(owner=self.request.user)
+
 
 class DiaryEntryCreateView(LoginRequiredMixin, CreateView):
     """Контроллер создания новой записи"""
@@ -61,6 +72,7 @@ class DiaryEntryUpdateView(LoginRequiredMixin, UpdateView):
 
 class DiaryEntryDeleteView(LoginRequiredMixin, DeleteView):
     """Контроллер удаления ранее созданной записи"""
+
     model = DiaryEntry
     template_name = "diary/entry_confirm_delete.html"
     success_url = reverse_lazy("diary:entry_list")
@@ -68,18 +80,17 @@ class DiaryEntryDeleteView(LoginRequiredMixin, DeleteView):
     def get_queryset(self):
         return DiaryEntry.objects.filter(owner=self.request.user)
 
+
 class FavoriteEntriesView(LoginRequiredMixin, ListView):
     """Контроллер списка избранных записей"""
+
     model = DiaryEntry
     template_name = "diary/favorites.html"
     context_object_name = "entries"
     paginate_by = 3
 
     def get_queryset(self):
-        return DiaryEntry.objects.filter(
-            owner=self.request.user,
-            is_favorite=True
-        )
+        return DiaryEntry.objects.filter(owner=self.request.user, is_favorite=True)
 
 
 def greetings(request):

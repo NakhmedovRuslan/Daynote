@@ -1,5 +1,6 @@
 import os
 from pathlib import Path
+
 from dotenv import load_dotenv
 
 load_dotenv(override=True)
@@ -20,11 +21,8 @@ INSTALLED_APPS = [
     "django.contrib.sessions",
     "django.contrib.messages",
     "django.contrib.staticfiles",
-
-
     "users",
     "diary",
-
 ]
 
 MIDDLEWARE = [
@@ -67,7 +65,6 @@ DATABASES = {
         "PORT": os.getenv("PORT"),
     }
 }
-
 
 
 AUTH_PASSWORD_VALIDATORS = [
