@@ -1,4 +1,3 @@
-
 from django.contrib import admin
 from django.contrib.auth.admin import UserAdmin
 
@@ -15,10 +14,9 @@ class CustomUserAdmin(UserAdmin):
         "last_name",
         "birth_date",
         "last_login",
-        "is_banned",
         "email_verified",
     ]
-    list_filter = ["email", "is_banned"]
+    list_filter = ["email"]
     search_fields = ["email", "first_name", "last_name"]
     ordering = ["email"]
 
@@ -26,38 +24,47 @@ class CustomUserAdmin(UserAdmin):
 
     fieldsets = (
         (None, {"fields": ("email", "password")}),
-        ("Личная информация", {
-            "fields": ("first_name", "last_name", "birth_date", "avatar")
-        }),
-        ("Права доступа", {
-            "fields": (
-                "is_active",
-                "is_staff",
-                "is_superuser",
-                "groups",
-                "user_permissions",
-            )
-        }),
-        ("Дополнительно", {
-            "fields": (
-                "is_banned",
-                "email_verified",
-                "date_joined",
-                "last_login",
-            )
-        }),
+        (
+            "Личная информация",
+            {"fields": ("first_name", "last_name", "birth_date", "avatar")},
+        ),
+        (
+            "Права доступа",
+            {
+                "fields": (
+                    "is_active",
+                    "is_staff",
+                    "is_superuser",
+                    "groups",
+                    "user_permissions",
+                )
+            },
+        ),
+        (
+            "Дополнительно",
+            {
+                "fields": (
+                    "email_verified",
+                    "date_joined",
+                    "last_login",
+                )
+            },
+        ),
     )
 
     add_fieldsets = (
-        (None, {
-            "classes": ("wide",),
-            "fields": (
-                "email",
-                "first_name",
-                "last_name",
-                "birth_date",
-                "password1",
-                "password2",
-            ),
-        }),
+        (
+            None,
+            {
+                "classes": ("wide",),
+                "fields": (
+                    "email",
+                    "first_name",
+                    "last_name",
+                    "birth_date",
+                    "password1",
+                    "password2",
+                ),
+            },
+        ),
     )

@@ -1,0 +1,71 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ entry.title }}{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+
+            <div class="surface">
+                {% if entry.category %}
+                <span class="entry-meta text-muted-custom small mb-2 fw-bold">
+                    {{ entry.get_category_display }}
+                </span>
+                {% endif %}
+                <div class="mb-2">
+                    <h2 class="mb-2">{{ entry.title }}</h2>
+                </div>
+
+                <div class="entry-meta text-muted-custom small mb-2">
+                    <span>
+                        Создано: {{ entry.created_at|date:"d.m.Y H:i" }};
+                    </span>
+
+                    {% if entry.updated_at != entry.created_at %}
+                         <span>
+                            Изменено: {{ entry.updated_at|date:"d.m.Y H:i" }}
+                        </span>
+                    {% endif %}
+                </div>
+
+                <hr class="my-2">
+
+                <div class="entry-content">
+                    {{ entry.content|linebreaks }}
+                </div>
+
+                {% if entry.photo %}
+                    <div class="entry-photo">
+                        <img src="{{ entry.photo.url }}" alt="{{ entry.title }}">
+                    </div>
+                {% endif %}
+
+                <div class="mt-4 d-flex flex-wrap gap-2">
+
+                    <a href="{% url 'diary:entry_list' %}"
+                       class="btn btn-outline-coffee">
+                        <i class="bi bi-arrow-left me-2"></i>
+                        Назад
+                    </a>
+
+                    <a href="{% url 'diary:entry_update' entry.pk %}"
+                       class="btn btn-outline-coffee">
+                        <i class="bi bi-pencil me-2"></i>
+                        Редактировать
+                    </a>
+
+                    <a href="{% url 'diary:entry_delete' entry.pk %}"
+                       class="btn btn-coffee">
+                        <i class="bi bi-trash me-2"></i>
+                        Удалить
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+</div>
+{% endblock %}

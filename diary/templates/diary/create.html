@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block title %}Новая запись{% endblock %}
+
+{% block content %}
+    <div class="mb-4">
+        <h1 class="page-title">Новая запись в дневник</h1>
+        <p class="page-subtitle">Запиши свои мысли, идеи, воспоминания</p>
+    </div>
+
+    <form method="post" enctype="multipart/form-data" class="surface">
+        {% csrf_token %}
+
+        {% if form.non_field_errors %}
+            <div class="alert alert-danger">{{ form.non_field_errors }}</div>
+        {% endif %}
+
+        {% if form %}
+            {% for field in form %}
+                <div class="mb-3">
+                    <label class="form-label" for="{{ field.id_for_label }}">{{ field.label }}</label>
+                    {{ field }}
+                    {% if field.help_text %}<div class="form-text">{{ field.help_text }}</div>{% endif %}
+                    {% for error in field.errors %}<div class="text-danger small">{{ error }}</div>{% endfor %}
+                </div>
+            {% endfor %}
+        {% else %}
+            <div class="mb-3">
+                <label for="id_title" class="form-label">Заголовок</label>
+                <input id="id_title" class="form-control" type="text" name="title" required>
+            </div>
+            <div class="mb-3">
+                <label for="id_content" class="form-label">Текст записи</label>
+                <textarea id="id_content" class="form-control" name="content" rows="9" required></textarea>
+            </div>
+            <div class="mb-3">
+                <label for="id_image" class="form-label">Изображение (необязательно)</label>
+                <input id="id_image" class="form-control" type="file" name="image" accept="image/*">
+            </div>
+            <div class="form-check mb-4">
+                <input id="id_is_favorite" class="form-check-input" type="checkbox" name="is_favorite">
+                <label class="form-check-label" for="id_is_favorite">Добавить в избранное</label>
+            </div>
+        {% endif %}
+
+        <div class="d-flex flex-wrap gap-2">
+            <button type="submit" class="btn btn-coffee">Сохранить запись</button>
+            <a href="{% url 'diary:entry_list' %}" class="btn btn-outline-coffee">Отмена</a>
+        </div>
+    </form>
+{% endblock %}

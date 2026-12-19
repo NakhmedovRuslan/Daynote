@@ -5,6 +5,7 @@ from .models import CustomUser
 
 
 class CustomUserCreationForm(UserCreationForm):
+    """Форма для регистрации"""
     birth_date = forms.DateField(
         label="Дата рождения",
         input_formats=["%d.%m.%Y"],
@@ -23,7 +24,6 @@ class CustomUserCreationForm(UserCreationForm):
         fields = ("email", "first_name", "last_name", "birth_date", "avatar")
 
     def __init__(self, *args, **kwargs):
-        """Форма для регистрации"""
         super(CustomUserCreationForm, self).__init__(*args, **kwargs)
 
         self.fields["email"].widget.attrs.update(
@@ -50,19 +50,9 @@ class CustomUserCreationForm(UserCreationForm):
 
         self.fields["avatar"].widget.attrs.update({"class": "form-control"})
 
-        self.fields["password1"].widget.attrs.update(
-            {
-                "class": "form-control",
-                "placeholder": "Пароль",
-            }
-        )
+        self.fields["password1"].widget.attrs.update({"class": "form-control"})
 
-        self.fields["password2"].widget.attrs.update(
-            {
-                "class": "form-control",
-                "placeholder": "Повторите пароль",
-            }
-        )
+        self.fields["password2"].widget.attrs.update({"class": "form-control"})
         self.fields["password2"].help_text = ""
 
 
@@ -85,3 +75,29 @@ class CustomAuthenticationForm(AuthenticationForm):
                 "placeholder": "Пароль",
             }
         )
+
+    def clean(self):
+        """Проверка подтвержденной почты при логине"""
+        cleaned_data = super().clean()
+
+        user = CustomUser.objects.filter(email=cleaned_data.get("username")).first()
+
+        if user and not user.email_verified:
+            raise forms.ValidationError(
+                "Необходимо подтвердить электронную почту указанную при регистрации"
+            )
+
+        return cleaned_data
+
+
+class CustomUserChangeForm(forms.ModelForm):
+    """Форма изменения профиля"""
+    class Meta:
+        model = CustomUser
+        fields = ["first_name", "last_name", "birth_date", "avatar"]
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+
+        for field in self.fields.values():
+            field.widget.attrs.update({"class": "form-control"})

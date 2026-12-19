@@ -3,9 +3,13 @@ from django.contrib.auth.views import LogoutView
 from django.urls import path, reverse_lazy
 
 from users.apps import UsersConfig
-from users.views import CustomLoginView, RegisterView, email_verification
-
-from . import views
+from users.views import (
+    CustomLoginView,
+    ProfileUpdateView,
+    ProfileView,
+    RegisterView,
+    email_verification,
+)
 
 app_name = UsersConfig.name
 
@@ -16,7 +20,9 @@ urlpatterns = [
         CustomLoginView.as_view(template_name="users/login.html"),
         name="login",
     ),
-    path("logout/", LogoutView.as_view(next_page="mailing:index"), name="logout"),
+    path("logout/", LogoutView.as_view(next_page="diary:index"), name="logout"),
+    path("profile/", ProfileView.as_view(), name="profile"),
+    path("profile/edit/", ProfileUpdateView.as_view(), name="profile_edit"),
     path("confirm_email/<str:token>/", email_verification, name="confirm_email"),
     path(
         "password-reset/",
@@ -28,7 +34,6 @@ urlpatterns = [
         ),
         name="password_reset",
     ),
-
     # Сообщение об отправке письма
     path(
         "password-reset/done/",
@@ -37,7 +42,6 @@ urlpatterns = [
         ),
         name="password_reset_done",
     ),
-
     # Установка нового пароля
     path(
         "reset/<uidb64>/<token>/",
@@ -47,7 +51,6 @@ urlpatterns = [
         ),
         name="password_reset_confirm",
     ),
-
     # Успешная смена пароля
     path(
         "reset/done/",
@@ -56,6 +59,21 @@ urlpatterns = [
         ),
         name="password_reset_complete",
     ),
-    path("", views.UserListView.as_view(), name="user_list"),
-    path("<int:pk>/block/", views.UserBlockView.as_view(), name="user_block"),
+    # Смена пароля из профиля
+    path(
+        "password_change/",
+        auth_views.PasswordChangeView.as_view(
+            template_name="users/password_change.html",
+            success_url=reverse_lazy("users:password_change_done"),
+        ),
+        name="password_change",
+    ),
+    # Успешная смена пароля из профиля
+    path(
+        "password_change/done/",
+        auth_views.PasswordChangeDoneView.as_view(
+            template_name="users/password_change_done.html",
+        ),
+        name="password_change_done",
+    ),
 ]
