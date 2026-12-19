@@ -1,14 +1,18 @@
+
 from django import forms
 from .models import DiaryEntry
 from django.core.exceptions import ValidationError
 
 
-
-
 class DiaryEntryForm(forms.ModelForm):
+    is_favorite = forms.BooleanField(
+        label="Добавить в избранное",
+        required=False,
+    )
+
     class Meta:
         model = DiaryEntry
-        fields = ["category", "title", "content", "photo"]
+        fields = ["category", "title", "content", "photo", "is_favorite"]
 
     def clean_photo(self):
         """Проверка изображения, не более 5мб и расширение"""
@@ -23,7 +27,6 @@ class DiaryEntryForm(forms.ModelForm):
 
         return image
 
-
     def __init__(self, *args, **kwargs):
         """Стилизация"""
         super(DiaryEntryForm, self).__init__(*args, **kwargs)
@@ -37,14 +40,11 @@ class DiaryEntryForm(forms.ModelForm):
             "placeholder": "Заголовок"
         })
 
-
         self.fields["content"].widget.attrs.update({
             "class": "form-control",
             "placeholder": "Содержимое"
         })
 
-
         self.fields["photo"].widget.attrs.update({
             "class": "form-control"
         })
-
