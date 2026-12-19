@@ -4,6 +4,7 @@ from .models import DiaryEntry
 
 
 class DiaryEntryForm(forms.ModelForm):
+    """Форма создания записи"""
     is_favorite = forms.BooleanField(
         label="Добавить в избранное",
         required=False,

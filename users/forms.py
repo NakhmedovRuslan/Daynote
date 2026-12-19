@@ -5,6 +5,7 @@ from .models import CustomUser
 
 
 class CustomUserCreationForm(UserCreationForm):
+    """Форма для регистрации"""
     birth_date = forms.DateField(
         label="Дата рождения",
         input_formats=["%d.%m.%Y"],
@@ -23,7 +24,6 @@ class CustomUserCreationForm(UserCreationForm):
         fields = ("email", "first_name", "last_name", "birth_date", "avatar")
 
     def __init__(self, *args, **kwargs):
-        """Форма для регистрации"""
         super(CustomUserCreationForm, self).__init__(*args, **kwargs)
 
         self.fields["email"].widget.attrs.update(
@@ -91,6 +91,7 @@ class CustomAuthenticationForm(AuthenticationForm):
 
 
 class CustomUserChangeForm(forms.ModelForm):
+    """Форма изменения профиля"""
     class Meta:
         model = CustomUser
         fields = ["first_name", "last_name", "birth_date", "avatar"]

@@ -94,6 +94,7 @@ class FavoriteEntriesView(LoginRequiredMixin, ListView):
 
 
 def greetings(request):
+    """Функция приветствия пользователя в зависимости от времени суток"""
     hour = datetime.now().hour
 
     if 6 <= hour < 12:

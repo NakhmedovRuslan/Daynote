@@ -22,6 +22,7 @@ load_dotenv(override=True)
 
 
 class RegisterView(CreateView):
+    """Контроллер регистрации"""
     form_class = CustomUserCreationForm
     template_name = "users/register.html"
     success_url = reverse_lazy("users:login")
@@ -52,6 +53,7 @@ def email_verification(request, token):
 
 
 class CustomLoginView(LoginView):
+    """Контроллер авторизации"""
     template_name = "users/login.html"
     authentication_form = CustomAuthenticationForm
     redirect_authenticated_user = True
@@ -59,6 +61,7 @@ class CustomLoginView(LoginView):
 
 
 class ProfileView(LoginRequiredMixin, DetailView):
+    """Контроллер просмотра своего профиля"""
     model = CustomUser
     template_name = "users/profile.html"
     context_object_name = "profile"
@@ -68,6 +71,7 @@ class ProfileView(LoginRequiredMixin, DetailView):
 
 
 class ProfileUpdateView(LoginRequiredMixin, UpdateView):
+    """Контроллер изменения профиля"""
     model = CustomUser
     form_class = CustomUserChangeForm
     template_name = "users/profile_edit.html"
