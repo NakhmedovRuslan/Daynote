@@ -15,10 +15,9 @@ class CustomUserAdmin(UserAdmin):
         "last_name",
         "birth_date",
         "last_login",
-        "is_banned",
         "email_verified",
     ]
-    list_filter = ["email", "is_banned"]
+    list_filter = ["email"]
     search_fields = ["email", "first_name", "last_name"]
     ordering = ["email"]
 
@@ -40,7 +39,6 @@ class CustomUserAdmin(UserAdmin):
         }),
         ("Дополнительно", {
             "fields": (
-                "is_banned",
                 "email_verified",
                 "date_joined",
                 "last_login",

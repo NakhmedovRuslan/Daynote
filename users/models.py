@@ -12,7 +12,6 @@ class CustomUser(AbstractUser):
     last_name = models.CharField("Фамилия", max_length=100, null=False, blank=False)
     birth_date = models.DateField("Дата рождения",null=False, blank=False)
     avatar = models.ImageField("Аватар", upload_to="avatars/", null=True, blank=True)
-    is_banned = models.BooleanField("Заблокированный пользователь", default=False)
     email_verified = models.BooleanField("Подтвержденный email", default=False)
     date_register = models.DateTimeField("Дата регистрации", auto_now_add=True)
     token = models.CharField(
