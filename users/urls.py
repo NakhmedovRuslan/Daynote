@@ -58,8 +58,6 @@ urlpatterns = [
         ),
         name="password_reset_complete",
     ),
-    path("", views.UserListView.as_view(), name="user_list"),
-    path("<int:pk>/block/", views.UserBlockView.as_view(), name="user_block"),
 
     # Смена пароля из профиля
     path(
