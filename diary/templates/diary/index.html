@@ -4,7 +4,7 @@
 
 {% block content %}
     <div class="mb-4">
-        <h1 class="page-title">{{ greeting }}</h1>
+        <h1 class="page-title" >{{ greeting }}</h1>
         <p class="page-subtitle">Рад видеть тебя, поделись своими мыслями</p>
     </div>
 
@@ -51,7 +51,7 @@
                     {% if entry.is_favorite %}<i class="bi bi-heart-fill" style="color: var(--accent);" title="В избранном"></i>{% endif %}
                 </div>
                 <div class="small text-muted-custom mb-2">{{ entry.created_at|date:"d.m.Y H:i" }}</div>
-                <p class="entry-preview mb-0">{{ entry.content|truncatechars:180 }}</p>
+                <p class="entry-preview mb-0">{{ entry.content|truncatechars:240 }}</p>
             </article>
         {% empty %}
             <div class="surface text-center py-5">
