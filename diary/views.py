@@ -14,14 +14,14 @@ class DiaryEntryListView(LoginRequiredMixin, ListView):
     model = DiaryEntry
     template_name = "diary/entry_list.html"
     context_object_name = "entries"
-    paginate_by = 5
+    paginate_by = 3
 
     def get_queryset(self):
         queryset = DiaryEntry.objects.filter(owner=self.request.user)
         q = self.request.GET.get("q")
         if q:
             queryset = queryset.filter(title__icontains=q) | queryset.filter(content__icontains=q)
-        ordering = self.request.GET.get("ordering", "-created_at")
+        ordering = self.request.GET.get("ordering") or "-created_at"
         return queryset.order_by(ordering)
 
 
@@ -69,9 +69,11 @@ class DiaryEntryDeleteView(LoginRequiredMixin, DeleteView):
         return DiaryEntry.objects.filter(owner=self.request.user)
 
 class FavoriteEntriesView(LoginRequiredMixin, ListView):
+    """Контроллер списка избранных записей"""
     model = DiaryEntry
     template_name = "diary/favorites.html"
     context_object_name = "entries"
+    paginate_by = 3
 
     def get_queryset(self):
         return DiaryEntry.objects.filter(

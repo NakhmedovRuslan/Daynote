@@ -331,6 +331,7 @@
 <aside class="sidebar">
 
     <a class="brand" href="{% url 'diary:index' %}">
+        <i class="bi bi-book me-1"></i>
         Между строк
     </a>
 
@@ -367,7 +368,7 @@
     </nav>
 
     <div class="sidebar-bottom">
-
+        <hr class="my-2">
         {% if user.is_authenticated %}
 
         <div class="dropup">
